@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN PLUS — Script VPS para SSH, V2Ray, Xray, Hysteria, SlowDNS y UDP-Custom</title>
+<meta name="description" content="SN PLUS es un script y panel para VPS hecho en C++: instala y administra SSH, V2Ray, Xray, Hysteria, SlowDNS, UDP-Custom, ZivVPN y más desde un solo menú. Bots de Telegram y WhatsApp. Ubuntu y Debian.">
+<meta name="keywords" content="script vps, panel vps, script ssh, script vpn, v2ray, xray, hysteria, slowdns, udp custom, zivvpn, badvpn, ubuntu, debian, sn plus">
+<link rel="canonical" href="https://wiki.snplus.sinnombre.xyz/">
+<meta name="theme-color" content="#0B0E14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SN PLUS">
+<meta property="og:title" content="SN PLUS — Script y panel para VPS">
+<meta property="og:description" content="SSH, V2Ray, Xray, Hysteria, SlowDNS, UDP-Custom y más desde un solo menú. Bots de Telegram y WhatsApp.">
+<meta property="og:url" content="https://wiki.snplus.sinnombre.xyz/">
+<meta property="og:image" content="https://wiki.snplus.sinnombre.xyz/assets/social-preview.png">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 61 14v20c0 15-12 24-29 28C15 58 3 49 3 34V14Z' fill='%230A1020' stroke='%2300E5FF' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='24' text-anchor='middle' fill='%2300E5FF'%3ESN%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SN PLUS",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Ubuntu 22.04, 24.04, 26.04; Debian 11, 12, 13",
+  "description": "Script y panel para VPS: instala y administra SSH, V2Ray, Xray, Hysteria, SlowDNS, UDP-Custom y más desde un solo menú, con bots de Telegram y WhatsApp.",
+  "url": "https://wiki.snplus.sinnombre.xyz/",
+  "downloadUrl": "https://github.com/SINNOMBRE22/SNPLUS",
+  "inLanguage": ["es", "en", "pt", "ru", "ar"],
+  "author": { "@type": "Person", "name": "SinNombre", "url": "https://t.me/SinNombreNET" }
+}
+</script>
+<style>
+  :root { --bg:#0B0E14; --bg2:#0F131B; --panel:#131924; --line:#212A3A; --text:#E7ECF3; --muted:#8D97A8; --acc:#2BD4E8; --ok:#57d16a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color:var(--acc); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code, pre, .mono { font-family:"JetBrains Mono","Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; }
+  code { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px; font-size:.88em; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 22px; }
+
+  nav { position:sticky; top:0; z-index:5; background:rgba(11,14,20,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; gap:22px; height:58px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px; color:var(--text); }
+  .brand i { width:26px; height:26px; border-radius:6px; background:var(--acc); color:#071014; font:800 12px/26px "JetBrains Mono",Consolas,monospace; text-align:center; font-style:normal; }
+  nav .sp { flex:1; }
+  nav a.l { color:var(--muted); font-size:14px; }
+  nav a.l:hover { color:var(--text); text-decoration:none; }
+
+  .hero { display:grid; grid-template-columns:1fr 1.15fr; gap:44px; align-items:center; padding:64px 0 56px; }
+  .tag { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:4px 12px; margin-bottom:18px; }
+  .tag b { width:7px; height:7px; border-radius:50%; background:var(--ok); display:inline-block; }
+  h1 { font-size:clamp(36px,5vw,52px); line-height:1.08; margin:0 0 16px; letter-spacing:-.5px; }
+  h1 span { color:var(--acc); }
+  .lead { color:#BFC8D6; font-size:17.5px; margin:0 0 26px; }
+  .btn { display:inline-block; padding:11px 20px; border-radius:8px; font-weight:600; font-size:15px; margin:0 10px 10px 0; border:1px solid var(--line); background:var(--panel); color:var(--text); }
+  .btn.pri { background:var(--acc); border-color:var(--acc); color:#071014; }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .facts { display:flex; flex-wrap:wrap; gap:18px; margin-top:22px; font-size:14px; color:var(--muted); }
+  .facts b { color:var(--text); font-weight:600; }
+
+  .term { background:#07090D; border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+  .term .bar { display:flex; align-items:center; gap:7px; padding:9px 12px; background:#0D1118; border-bottom:1px solid var(--line); font-size:12.5px; color:var(--muted); }
+  .term .bar i { width:10px; height:10px; border-radius:50%; background:#2A3344; }
+  .term .bar span { flex:1; text-align:center; margin-right:40px; }
+  .term pre { margin:0; padding:14px 16px; color:#CDD9E5; font-size:11.6px; line-height:1.42; overflow-x:auto; white-space:pre; }
+  .term.cmd pre { white-space:pre-wrap; word-break:break-all; font-size:13.5px; line-height:1.55; }
+  .copy { margin-left:auto; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:6px; padding:3px 12px; font:inherit; font-size:12.5px; }
+
+  section { padding:56px 0; border-top:1px solid var(--line); }
+  section.alt { background:var(--bg2); }
+  h2 { font-size:26px; margin:0 0 8px; letter-spacing:-.2px; }
+  .sub { color:var(--muted); margin:0 0 26px; max-width:680px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
+  .card h3 { font-size:16px; margin:0 0 6px; }
+  .card p { color:#AEB8C7; font-size:15px; margin:0; }
+  .card ul { margin:8px 0 0; padding-left:18px; color:#AEB8C7; font-size:15px; }
+  .card li { margin:3px 0; }
+  .k { font-family:"JetBrains Mono",Consolas,monospace; font-size:12px; color:var(--acc); letter-spacing:.5px; margin-bottom:8px; display:block; }
+
+  .protos { columns:2; column-gap:28px; }
+  .protos div { break-inside:avoid; display:flex; gap:14px; padding:9px 4px; border-bottom:1px solid var(--line); font-size:15px; }
+  .protos .n { font-family:"JetBrains Mono",Consolas,monospace; color:#5C6A82; font-size:13px; width:24px; padding-top:1px; }
+  .protos .d { color:var(--muted); margin-left:auto; text-align:right; font-size:14px; }
+  .new { align-self:center; line-height:17px; font-size:11px; color:#071014; background:var(--acc); border-radius:4px; padding:0 6px; margin-left:6px; font-weight:700; vertical-align:2px; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+  details { border-bottom:1px solid var(--line); padding:13px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:#AEB8C7; margin:8px 0 0; }
+  footer { color:var(--muted); font-size:13.5px; padding:28px 0 44px; border-top:1px solid var(--line); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 22px; }
+  footer .sp { flex:1; }
+
+  @media (max-width:900px) {
+    .hero, .two-col { grid-template-columns:1fr; gap:30px; }
+    .grid3 { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:620px) {
+    nav a.l { display:none; }
+    .grid3, .grid2 { grid-template-columns:1fr; } .protos { columns:1; }
+    .term pre { font-size:7.4px; padding:10px; }
+    .hero { padding:40px 0; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><i>SN</i>SN PLUS</a>
+    <span class="sp"></span>
+    <a class="l" href="#instalar">Instalar</a>
+    <a class="l" href="#protocolos">Protocolos</a>
+    <a class="l" href="#usuarios">Usuarios</a>
+    <a class="l" href="#dudas">Dudas</a>
+    <a class="btn" style="margin:0;padding:6px 14px;font-size:14px" href="https://t.me/SN_PLUS">Grupo</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="tag"><b></b>Version <span id="ver">6.0.4</span> · <a href="https://github.com/SINNOMBRE22/SNPLUS/blob/main/CHANGELOG.md">ver cambios</a></span>
+        <h1>Tu VPS lista para vender, <span>desde un menú.</span></h1>
+        <p class="lead">SN PLUS es un script para VPS en español. Instalas los protocolos con un número, creas usuarios y ves quién esta conectado y cuánto gasta, sin pelearte con comandos de Linux.</p>
+        <a class="btn pri" href="#instalar">Instalar</a><a class="btn" href="https://t.me/SinNombreNET">Pedir key</a>
+        <div class="facts">
+          <span><b>22</b> protocolos</span><span><b>Ubuntu</b> 22 · 24 · 26</span><span><b>Debian</b> 11 · 12 · 13</span><span>Hecho en <b>C++</b></span>
+        </div>
+      </div>
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span class="mono">root@vps: menu → protocolos</span></div>
+        <pre><span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> ━━━━━━━━━━━━━━━━━━━━━━━━━ / / / ━━━━━━━━━━━━━━━━━━━━━━━━━
+                      INSTALADORES &amp; PROTOCOLOS
+</span><span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> - - - - - - - - - - - - - / / / - - - - - - - - - - - - -
+    </span><span style="color:#e5534b">» </span><span style="color:#39c5cf">BTUN</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">7400, 7400(UDP)</span><span style="color:#e5534b"> │ </span><span style="color:#39c5cf">BadVPN</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">7300</span><span style="color:#e5534b"> │ </span><span style="color:#39c5cf">Dropbear</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">80</span>
+    <span style="color:#e5534b">» </span><span style="color:#39c5cf">SSH</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">22</span><span style="color:#e5534b"> │ </span><span style="color:#39c5cf">Stunnel</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">443</span><span style="color:#e5534b"> │ </span><span style="color:#39c5cf">Websocket</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">8080</span>
+    <span style="color:#e5534b">» </span><span style="color:#39c5cf">Xray</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">8443</span><span style="color:#e5534b"> │ </span><span style="color:#39c5cf">ZIV</span><span style="color:#ffffff;font-weight:700">: </span><span style="color:#57d16a">5667(UDP)</span>
+<span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> ━━━━━━━━━━━━━━━━━━━━━━━━━ / / / ━━━━━━━━━━━━━━━━━━━━━━━━━
+    </span><span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">01</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">AJUSTES SSH    </span> <span style="color:#57d16a">[ON]</span>    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">02</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">DROPBEAR       </span> <span style="color:#57d16a">[ON]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">03</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">STUNNEL (SSL)  </span> <span style="color:#57d16a">[ON]</span>    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">04</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">SOCKS (PYTHON) </span> <span style="color:#e5534b">[OFF]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">05</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">WEBSOCKET WS   </span> <span style="color:#57d16a">[ON]</span>    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">06</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">HCR TUNNEL     </span> <span style="color:#e5534b">[OFF]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">07</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">BHTTP-SN       </span> <span style="color:#e5534b">[OFF]</span>   <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">08</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">BADVPN-UDPGW   </span> <span style="color:#57d16a">[ON]</span>
+<span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> - - - - - - - - - - - - - / / / - - - - - - - - - - - - -
+    </span><span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">09</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">UDP-CUSTOM     </span> <span style="color:#57d16a">[ON]</span>    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">10</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">V2RAY          </span> <span style="color:#e5534b">[OFF]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">11</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">XRAY MOD       </span> <span style="color:#57d16a">[ON]</span>    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">12</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">HYSTERIA       </span> <span style="color:#e5534b">[OFF]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">13</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">ZIV VPN        </span> <span style="color:#57d16a">[ON]</span>    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">14</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">SLOWDNS        </span> <span style="color:#e5534b">[OFF]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">15</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">SHADOWSOCKS    </span> <span style="color:#e5534b">[OFF]</span>   <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">16</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">SLIPSTREAM     </span> <span style="color:#e5534b">[OFF]</span>
+<span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> - - - - - - - - - - - - - / / / - - - - - - - - - - - - -
+    </span><span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">17</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">SQUID PROXY    </span> <span style="color:#e5534b">[OFF]</span>   <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">18</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">PSIPHON        </span> <span style="color:#e5534b">[OFF]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">19</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">ADBLOCK        </span> <span style="color:#e5534b">[OFF]</span>   <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">20</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">CERTIFICADO SSL</span> <span style="color:#57d16a">[ON]</span>
+    <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">21</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">SUBDOMINIO     </span>         <span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">22</span><span style="color:#e5534b">]</span>» <span style="color:#39c5cf">BTUN TUNNEL    </span> <span style="color:#57d16a">[ON]</span>
+<span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> - - - - - - - - - - - - - / / / - - - - - - - - - - - - -
+    </span><span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">00</span><span style="color:#e5534b">]</span>« <span style="color:#ffffff;font-weight:700">                         </span><span style="color:#e5534b">[</span><span style="color:#ffd75e;font-weight:700">100</span><span style="color:#e5534b">]</span>» <span style="color:#ffffff;font-weight:700">AUTO INICIAR</span> <span style="color:#57d16a">[ON]</span>
+<span style="color:#768390;font-weight:700">[</span><span style="color:#ff6b63;font-weight:700">-</span><span style="color:#768390;font-weight:700">]</span><span style="color:#ff6b63;font-weight:700"> ━━━━━━━━━━━━━━━━━━━━━━━━━ / / / ━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    </span><span style="color:#ffffff;font-weight:700">┌─[</span><span style="color:#57d16a"></span><span style="color:#6fe07f;font-weight:700">Seleccione una opción</span><span style="color:#ffffff;font-weight:700">]</span>
+    ╰─&gt; : <span style="color:#57d16a"></span>
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <section id="instalar">
+    <div class="wrap">
+      <h2>Instalación</h2>
+      <p class="sub">Entra a tu VPS como root y pega esto. Te va a pedir tu key y cuando termine escribes <code>menu</code>. De preferencia en una VPS recien formateada, sin otros scripts.</p>
+      <div class="term cmd">
+        <div class="bar"><i></i><i></i><i></i><span class="mono" style="text-align:left;margin:0 0 0 8px">root@vps:~#</span><button class="copy" id="copy">Copiar</button></div>
+        <pre id="cmd">rm -rf /root/install.sh && wget --no-cache -O /root/install.sh https://raw.githubusercontent.com/SINNOMBRE22/SNPLUS/main/install.sh && chmod +x /root/install.sh && /root/install.sh</pre>
+      </div>
+      <p class="sub" style="margin-top:14px">Si algo falla el registro queda en <code>/var/log/snplus_install.log</code>, mándalo al grupo y lo revisamos.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="grid3">
+        <div class="card"><span class="k">RAPIDO</span><h3>Hecho en C++, no en Bash</h3><p>El menú abre al instante y casi no consume RAM.</p></div>
+        <div class="card"><span class="k">UDP</span><h3>Hysteria, ZivVPN y UDP-Custom juntos</h3><p>Cada uno tiene su rango de puertos y no se pisan, aunque reinicies la VPS.</p></div>
+        <div class="card"><span class="k">PANEL WEB</span><h3>Todo desde el navegador</h3><p>Usuarios, protocolos, respaldos y una consola con el menú. Solo entra el dueño de la VPS.</p></div>
+        <div class="card"><span class="k">BOTS</span><h3>Telegram y WhatsApp</h3><p>Crea cuentas desde el celular, tú o tus revendedores.</p></div>
+        <div class="card"><span class="k">RESPALDOS</span><h3>Cambia de VPS sin perder clientes</h3><p>Se pasan los usuarios con las mismas claves, fechas y UUID.</p></div>
+        <div class="card"><span class="k">ACTUALIZACIONES</span><h3>Opción 101 y listo</h3><p>Lo actualizo seguido. Los avisos van en el grupo de Telegram.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="protocolos">
+    <div class="wrap">
+      <h2>Protocolos</h2>
+      <p class="sub">Cada uno se instala con su número y el menú te dice si esta activo y en que puerto.</p>
+      <div class="protos">
+        <div><span class="n">01</span>SSH<span class="d">ajustes y puertos</span></div>
+        <div><span class="n">02</span>Dropbear<span class="d">SSH en puertos extra</span></div>
+        <div><span class="n">03</span>Stunnel<span class="d">SSH por SSL/TLS</span></div>
+        <div><span class="n">04</span>SOCKS Python<span class="d">proxy directo</span></div>
+        <div><span class="n">05</span>WebSocket<span class="d">SSH por WS</span></div>
+        <div><span class="n">06</span>HCR Tunnel<span class="d"></span></div>
+        <div><span class="n">07</span>BHTTP-SN<span class="d"></span></div>
+        <div><span class="n">08</span>BadVPN-UDPGW<span class="d">juegos y llamadas</span></div>
+        <div><span class="n">09</span>UDP-Custom<span class="d"></span></div>
+        <div><span class="n">10</span>V2Ray<span class="d">VMess</span></div>
+        <div><span class="n">11</span>Xray MOD<span class="d">VLESS y VMess</span></div>
+        <div><span class="n">12</span>Hysteria<span class="d">v1 y v2</span></div>
+        <div><span class="n">13</span>ZivVPN<span class="d">ZIP-UDP</span></div>
+        <div><span class="n">14</span>SlowDNS<span class="d">DNSTT</span></div>
+        <div><span class="n">15</span>Shadowsocks<span class="d"></span></div>
+        <div><span class="n">16</span>Slipstream<span class="d">app SlipNet</span></div>
+        <div><span class="n">17</span>Squid<span class="d">proxy HTTP</span></div>
+        <div><span class="n">18</span>Psiphon<span class="d"></span></div>
+        <div><span class="n">19</span>AdBlock<span class="d">sin anuncios</span></div>
+        <div><span class="n">20</span>Certificado SSL<span class="d"></span></div>
+        <div><span class="n">21</span>Subdominio<span class="d"></span></div>
+        <div><span class="n">22</span>BTUN Tunnel<span class="new">NUEVO</span><span class="d">DTunnel 5</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usuarios" class="alt">
+    <div class="wrap two-col">
+      <div>
+        <h2>Usuarios</h2>
+        <p class="sub">Cada usuario tiene su tarjeta con los puertos de todo lo que tengas activo, lista para mandarla a tu cliente.</p>
+        <div class="grid2">
+          <div class="card"><h3>SSH</h3><ul><li>Crear, renovar y eliminar</li><li>Límite de conexiones</li><li>Límite de consumo</li><li>Horarios</li><li>Conectados con su IP</li><li>Estadisticas por usuario</li></ul></div>
+          <div class="card"><h3>V2Ray y Xray</h3><ul><li>Crear, renovar y eliminar</li><li>Bloquear y desbloquear</li><li>Link y QR</li><li>Consumo en Xray</li></ul></div>
+        </div>
+      </div>
+      <div>
+        <h2>Bots</h2>
+        <p class="sub">Para que no tengas que entrar a la VPS cada vez que vendes una cuenta.</p>
+        <div class="grid2">
+          <div class="card"><h3>Telegram</h3><ul><li>Crear y eliminar usuarios</li><li>Cuentas de prueba por horas</li><li>Editar clave, límite y fecha</li><li>Revendedores con o sin límite</li></ul></div>
+          <div class="card"><h3>WhatsApp</h3><ul><li>Se vincula con QR o código</li><li>Tus números de admin</li><li>Prefijo de comandos</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dudas">
+    <div class="wrap two-col">
+      <div>
+        <h2>Dudas</h2>
+        <details><summary>¿Necesito key?</summary><p>Si. Se activa con una key que queda ligada a la IP de tu VPS. Pídela por Telegram a <a href="https://t.me/SinNombreNET">@SinNombreNET</a>.</p></details>
+        <details><summary>¿Puedo tener revendedores?</summary><p>Sí, los agregas desde el bot de Telegram con o sin límite y ellos crean sus cuentas desde el celular.</p></details>
+        <details><summary>¿Qué es un script VPS?</summary><p>Un programa que instalas en tu servidor para configurar protocolos y crear usuarios desde un menú, en vez de hacerlo a mano con comandos.</p></details>
+        <details><summary>¿Cómo actualizo?</summary><p>Escribe <code>menu</code> y elige la opción 101.</p></details>
+      </div>
+      <div class="card" style="margin-top:46px">
+        <span class="k">COMUNIDAD</span>
+        <h3>Grupo de SN PLUS</h3>
+        <p style="margin-bottom:16px">Ahí aviso de cada actualización y te ayudamos si algo no te jala en la instalación.</p>
+        <a class="btn pri" href="https://t.me/SN_PLUS">Entrar al grupo</a><a class="btn" href="https://github.com/SINNOMBRE22/SNPLUS">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 SinNombre</span><span class="sp"></span><a href="https://t.me/SN_PLUS">t.me/SN_PLUS</a><a href="https://t.me/SinNombreNET">@SinNombreNET</a><a href="https://github.com/SINNOMBRE22/SNPLUS">GitHub</a></div>
+</footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this, t = document.getElementById('cmd').textContent;
+    var done = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
+  });
+  fetch('https://raw.githubusercontent.com/SINNOMBRE22/SNPLUS/main/version', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (v) { v = (v || '').trim(); if (/^[0-9][0-9.]{0,15}$/.test(v)) document.getElementById('ver').textContent = v; })
+    .catch(function () {});
+</script>
+</body>
+</html>
